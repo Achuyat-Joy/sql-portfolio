@@ -1,14 +1,13 @@
-SELECT c.city, 
-SUM(oi.quantity * oi.unit_price) as total_revenue,
-SUM(oi.quantity) as total_orders,
-count(distinct p.category) as unique_customers
-FROM customers AS c
+SELECT
+    c.city,
+    SUM(oi.quantity * oi.unit_price) AS total_revenue,
+    COUNT(DISTINCT o.order_id) AS total_orders,
+    COUNT(DISTINCT c.customer_id) AS unique_customers
+FROM customers c
 INNER JOIN orders o
-	ON c.customer_id = o.customer_id
+    ON c.customer_id = o.customer_id
 INNER JOIN order_items oi
-	ON oi.order_id = o.order_id
-INNER JOIN products p
-	ON oi.product_id = p.product_id
+    ON o.order_id = oi.order_id
 WHERE o.status = 'Completed'
 GROUP BY c.city
-ORDER BY total_revenue desc;
+ORDER BY total_revenue DESC;
